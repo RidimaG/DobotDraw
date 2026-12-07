@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<title>DobotDraw</title>
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- DRAW -->
+    <section id="tab-draw" class="tab active">
+      <div class="toolbar">
+        <div class="tools">
+          <button class="tool active" data-tool="pen" title="Pen">✏️</button>
+          <button class="tool" data-tool="line" title="Line">╱</button>
+          <button class="tool" data-tool="rectangle" title="Rectangle">▭</button>
+          <button class="tool" data-tool="circle" title="Circle">◯</button>
+          <button class="tool" data-tool="triangle" title="Triangle">△</button>
+          <button class="tool" data-tool="eraser" title="Eraser">🧽</button>
+        </div>
+        <div class="spacer"></div>
+        <label class="width"><span>Width</span>
+          <input id="penWidth" type="range" min="1" max="12" value="4" />
+        </label>
+        <div class="spacer"></div>
+        <button id="undo" title="Undo">↶</button>
+        <button id="redo" title="Redo">↷</button>
+        <button id="clear" class="danger" title="Clear">🗑</button>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="draw"></canvas>
+      </div>
+    </section>
+
+    <!-- SIZE -->
+    <section id="tab-size" class="tab">
+      <div class="form">
+        <h2>Drawing size</h2>
+        <label class="row"><span>Fit to paper</span><input type="checkbox" id="fit_to_paper" /></label>
+        <label class="row"><span>Maintain aspect ratio</span><input type="checkbox" id="maintain_aspect" checked /></label>
+        <label class="row"><span>Width (mm)</span><input type="number" id="width_mm" value="50" step="1" /></label>
+        <label class="row"><span>Height (mm)</span><input type="number" id="height_mm" value="50" step="1" /></label>
+
+        <h2>Position (from paper origin)</h2>
+        <label class="row"><span>Left offset (mm)</span><input type="number" id="offset_left_mm" value="20" step="1" /></label>
+        <label class="row"><span>Bottom offset (mm)</span><input type="number" id="offset_bottom_mm" value="20" step="1" /></label>
+
+        <h2>Transform</h2>
+        <label class="row"><span>Rotation: <b id="rotLabel">0°</b></span><input type="range" id="rotation_deg" min="0" max="360" value="0" /></label>
+        <label class="row"><span>Mirror horizontally</span><input type="checkbox" id="mirror_x" /></label>
+        <label class="row"><span>Mirror vertically</span><input type="checkbox" id="mirror_y" /></label>
+
+        <h2>Paper</h2>
+        <label class="row"><span>Paper width (mm)</span><input type="number" id="paper_width_mm" value="210" step="1" /></label>
+        <label class="row"><span>Paper height (mm)</span><input type="number" id="paper_height_mm" value="297" step="1" /></label>
+        <div class="row presets">
+          <button data-w="210" data-h="297">A4</button>
+          <button data-w="148" data-h="210">A5</button>
+          <button data-w="215.9" data-h="279.4">Letter</button>
+        </div>
+
+        <h2>Speed</h2>
+        <label class="row"><span>Drawing speed: <b id="speedLabel">50%</b></span><input type="range" id="speed_percent" min="1" max="100" value="50" /></label>
+      </div>
+    </section>
+
+    <!-- PREVIEW -->
+    <section id="tab-preview" class="tab">
+      <div class="preview-wrap">
+        <canvas id="preview"></canvas>
+      </div>
+      <div class="stats" id="previewStats">
+        <span class="legend"><i class="dot black"></i>Pen down</span>
+        <span class="legend"><i class="dot blue"></i>Travel</span>
+        <span class="legend"><i class="dot green"></i>Start</span>
+        <span class="legend"><i class="dot red"></i>Direction</span>
+        <span class="spacer"></span>
+        <span id="statText">—</span>
+      </div>
+    </section>
+
+    <!-- CONNECT -->
+    <section id="tab-connect" class="tab">
+      <div class="form">
+        <h2>Robot connection</h2>
+        <label class="row"><span>IP address</span><input type="text" id="ip" value="192.168.1.6" inputmode="decimal" /></label>
+        <label class="row"><span>Simulation mode (no robot)</span><input type="checkbox" id="simulate" checked /></label>
+        <div class="row">
+          <span>Status</span>
+          <span id="connStatus" class="status"><i class="dot gray"></i><span>Disconnected</span></span>
+        </div>
+        <div class="row">
+          <button id="connectBtn" class="primary">Connect to Nova 5</button>
+          <button id="disconnectBtn" class="danger" hidden>Disconnect</button>
+        </div>
+
+        <details>
+          <summary>Advanced ports</summary>
+          <label class="row"><span>Dashboard port</span><input type="number" id="dashboard_port" value="29999" /></label>
+          <label class="row"><span>Motion port</span><input type="number" id="move_port" value="30003" /></label>
+        </details>
+
+        <h2>Calibration (paper → robot, mm &amp; °)</h2>
+        <label class="row"><span>Origin X</span><input type="number" id="origin_x_mm" value="300" step="1" /></label>
+        <label class="row"><span>Origin Y</span><input type="number" id="origin_y_mm" value="0" step="1" /></label>
+        <label class="row"><span>Paper angle θ</span><input type="number" id="theta_deg" value="0" step="1" /></label>
+        <label class="row"><span>Flip X</span><input type="checkbox" id="flip_x" /></label>
+        <label class="row"><span>Flip Y</span><input type="checkbox" id="flip_y" /></label>
+        <label class="row"><span>Pen-down Z</span><input type="number" id="pen_down_z_mm" value="0" step="0.5" /></label>
+        <label class="row"><span>Pen-up Z</span><input type="number" id="pen_up_z_mm" value="10" step="0.5" /></label>
+        <label class="row"><span>Safe Z</span><input type="number" id="safe_z_mm" value="50" step="1" /></label>
+        <label class="row"><span>Tool Rx</span><input type="number" id="rx_deg" value="180" step="1" /></label>
+        <label class="row"><span>Tool Ry</span><input type="number" id="ry_deg" value="0" step="1" /></label>
+        <label class="row"><span>Tool Rz</span><input type="number" id="rz_deg" value="0" step="1" /></label>
+      </div>
+    </section>
+
+    <!-- RUN -->
+    <section id="tab-run" class="tab">
+      <div class="form">
+        <h2>Pre-flight</h2>
+        <ul id="checklist" class="checklist"></ul>
+        <label class="row confirm"><span>I verified the preview and the workspace is clear</span><input type="checkbox" id="confirm" /></label>
+
+        <div class="run-controls">
+          <button id="start" class="primary">▶ Start</button>
+          <button id="pause">⏸ Pause</button>
+          <button id="resume" hidden>▶ Resume</button>
+          <button id="stop" class="danger">⏹ Stop</button>
+        </div>
+        <button id="estop" class="estop">■ EMERGENCY STOP</button>
+
+        <h2>Progress</h2>
+        <div class="progress"><div id="progressBar"></div></div>
+        <p id="runState">Idle</p>
+        <p id="runMsg" class="muted"></p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Bottom tab bar -->
+  <nav id="tabbar">
+    <button class="navbtn active" data-tab="draw"><span>✎</span>Draw</button>
+    <button class="navbtn" data-tab="size"><span>▭</span>Size</button>
+    <button class="navbtn" data-tab="preview"><span>👁</span>Preview</button>
+    <button class="navbtn" data-tab="connect"><span>📶</span>Connect</button>
+    <button class="navbtn" data-tab="run"><span>▶</span>Run</button>
+  </nav>
+
+  <script src="/app.js"></script>
+</body>
+</html>
