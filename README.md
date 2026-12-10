@@ -13,27 +13,27 @@ User flow: Draw → Preview → Confirm → Connect → Execute. The robot never
 
 Features
 1. Drawing canvas
-[ ] Freehand drawing (Apple Pencil or finger)
-[ ] Line, rectangle/square, circle, triangle
-[ ] Undo, redo, eraser, clear
-[ ] Multiple strokes
+[ x] Freehand drawing (Apple Pencil or finger)
+[x ] Line, rectangle/square, circle, triangle
+[ x] Undo, redo, eraser, clear
+[x ] Multiple strokes
 2. Dimensions and placement
-[ ] Width and height in mm (e.g. 50 × 50)
-[ ] Left and bottom offset on paper (e.g. 20 mm)
-[ ] Fit to paper, maintain aspect ratio
-[ ] Rotate, mirror, X/Y position
-[ ] Drawing speed
+[x ] Width and height in mm (e.g. 50 × 50)
+[ x] Left and bottom offset on paper (e.g. 20 mm)
+[ x] Fit to paper, maintain aspect ratio
+[ x] Rotate, mirror, X/Y position
+[ x] Drawing speed
 3. Path preview
-[ ] Drawing boundary and physical dimensions
-[ ] Start point and direction arrows
-[ ] Pen-down paths and pen-up moves
+[ x] Drawing boundary and physical dimensions
+[ x] Start point and direction arrows
+[ x] Pen-down paths and pen-up moves
 4. Robot connection
-[ ] Enter robot IP (e.g. 192.168.1.50) and tap Connect
-[ ] Check robot status, show Connected or an error
-[ ] Enable execution only when connected
+[x ] Enter robot IP (e.g. 192.168.1.50) and tap Connect
+[x ] Check robot status, show Connected or an error
+[x ] Enable execution only when connected
 5. Execution
-[ ] Start, pause, stop
-[ ] Safety checks before motion
+[x ] Start, pause, stop
+[ x] Safety checks before motion
 Architecture
 text
 DobotDraw
@@ -75,4 +75,11 @@ Run only on a trusted, private network. Anyone who can open the app may be able 
 Background
 
 An earlier attempt used Swift in Swift Playgrounds, which did not run the app. 
+
+## Calibration
+
+1. Mount the pen fixture and calibrate the TCP so the robot knows where the pen tip is.
+2. Set the paper origin (offset X/Y).
+3. Set the pen distance: the pen-up height above the paper and the pen-down height at which the spring is slightly compressed.
+4. Run a small test drawing at low speed before drawing anything larger.
 
