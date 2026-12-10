@@ -25,6 +25,40 @@ def to_robot(calib: Dict, px: float, py: float):
     return x, y
 
 
+def pentip_to_flange(calib: Dict, x: float, y: float, z: float):
+    """Convert a desired PEN-TIP position (robot base frame) to the FLANGE
+    target, given the fixed drawing orientation and the pen tool offset
+    (software TCP). Uses the ZYX Euler convention: R = Rz*Ry*Rx.
+
+    flange = pentip - R(orientation) . tcp_offset
+    """
+    tx = float(calib.get("tcp_x_mm", 0.0))
+    ty = float(calib.get("tcp_y_mm", 0.0))
+    tz = float(calib.get("tcp_z_mm", 0.0))
+    if tx == 0.0 and ty == 0.0 and tz == 0.0:
+        return x, y, z
+    a = math.radians(float(calib.get("rx_deg", 180)))
+    b = math.radians(float(calib.get("ry_deg", 0)))
+    c = math.radians(float(calib.get("rz_deg", 0)))
+    ca, sa = math.cos(a), math.sin(a)
+    cb, sb = math.cos(b), math.sin(b)
+    cc, sc = math.cos(c), math.sin(c)
+    # R = Rz(c) @ Ry(b) @ Rx(a)
+    r00 = cc * cb
+    r01 = cc * sb * sa - sc * ca
+    r02 = cc * sb * ca + sc * sa
+    r10 = sc * cb
+    r11 = sc * sb * sa + cc * ca
+    r12 = sc * sb * ca - cc * sa
+    r20 = -sb
+    r21 = cb * sa
+    r22 = cb * ca
+    rtx = r00 * tx + r01 * ty + r02 * tz
+    rty = r10 * tx + r11 * ty + r12 * tz
+    rtz = r20 * tx + r21 * ty + r22 * tz
+    return x - rtx, y - rty, z - rtz
+
+
 def preflight(path: Dict, calib: Dict) -> Optional[str]:
     if not path.get("strokes"):
         return "Nothing to draw - the path is empty."
@@ -110,10 +144,14 @@ class Executor:
 
     # ---- worker ----------------------------------------------------------
     def _move(self, calib, x, y, z):
-        self.client.movl(x, y, z,
+        # (x, y, z) is the desired pen-tip position; convert to flange target.
+        fx, fy, fz = pentip_to_flange(calib, x, y, z)
+        self.client.movl(fx, fy, fz,
                          float(calib.get("rx_deg", 180)),
                          float(calib.get("ry_deg", 0)),
-                         float(calib.get("rz_deg", 0)))
+                         float(calib.get("rz_deg", 0)),
+                         user=int(calib.get("user_index", 0)),
+                         tool=int(calib.get("tool_index", 0)))
 
     def _wait_if_paused(self):
         if self._pause and not self._stop:

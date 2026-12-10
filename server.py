@@ -51,7 +51,9 @@ DEFAULT_CALIB = {
     "origin_x_mm": 300.0, "origin_y_mm": 0.0, "theta_deg": 0.0,
     "flip_x": False, "flip_y": False,
     "pen_down_z_mm": 0.0, "pen_up_z_mm": 10.0, "safe_z_mm": 50.0,
-    "rx_deg": 180.0, "ry_deg": 0.0, "rz_deg": 0.0,
+    "rx_deg": 178.91, "ry_deg": -0.41, "rz_deg": -4.79,
+    "tcp_x_mm": -46.45, "tcp_y_mm": -0.93, "tcp_z_mm": 113.36,
+    "user_index": 0, "tool_index": 0,
 }
 
 
@@ -92,6 +94,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(200)
         self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
         self.end_headers()
         self.wfile.write(body)
 

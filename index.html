@@ -40,12 +40,12 @@
         <h2>Drawing size</h2>
         <label class="row"><span>Fit to paper</span><input type="checkbox" id="fit_to_paper" /></label>
         <label class="row"><span>Maintain aspect ratio</span><input type="checkbox" id="maintain_aspect" checked /></label>
-        <label class="row"><span>Width (mm)</span><input type="number" id="width_mm" value="50" step="1" /></label>
-        <label class="row"><span>Height (mm)</span><input type="number" id="height_mm" value="50" step="1" /></label>
+        <label class="row"><span>Width (mm)</span><input type="number" id="width_mm" value="60" step="1" /></label>
+        <label class="row"><span>Height (mm)</span><input type="number" id="height_mm" value="80" step="1" /></label>
 
         <h2>Position (from paper origin)</h2>
-        <label class="row"><span>Left offset (mm)</span><input type="number" id="offset_left_mm" value="20" step="1" /></label>
-        <label class="row"><span>Bottom offset (mm)</span><input type="number" id="offset_bottom_mm" value="20" step="1" /></label>
+        <label class="row"><span>Left offset (mm)</span><input type="number" id="offset_left_mm" value="63" step="1" /></label>
+        <label class="row"><span>Bottom offset (mm)</span><input type="number" id="offset_bottom_mm" value="98" step="1" /></label>
 
         <h2>Transform</h2>
         <label class="row"><span>Rotation: <b id="rotLabel">0°</b></span><input type="range" id="rotation_deg" min="0" max="360" value="0" /></label>
@@ -53,8 +53,8 @@
         <label class="row"><span>Mirror vertically</span><input type="checkbox" id="mirror_y" /></label>
 
         <h2>Paper</h2>
-        <label class="row"><span>Paper width (mm)</span><input type="number" id="paper_width_mm" value="210" step="1" /></label>
-        <label class="row"><span>Paper height (mm)</span><input type="number" id="paper_height_mm" value="297" step="1" /></label>
+        <label class="row"><span>Paper width (mm)</span><input type="number" id="paper_width_mm" value="186.6" step="1" /></label>
+        <label class="row"><span>Paper height (mm)</span><input type="number" id="paper_height_mm" value="276.2" step="1" /></label>
         <div class="row presets">
           <button data-w="210" data-h="297">A4</button>
           <button data-w="148" data-h="210">A5</button>
@@ -62,7 +62,7 @@
         </div>
 
         <h2>Speed</h2>
-        <label class="row"><span>Drawing speed: <b id="speedLabel">50%</b></span><input type="range" id="speed_percent" min="1" max="100" value="50" /></label>
+        <label class="row"><span>Drawing speed: <b id="speedLabel">10%</b></span><input type="range" id="speed_percent" min="1" max="100" value="10" /></label>
       </div>
     </section>
 
@@ -85,7 +85,7 @@
     <section id="tab-connect" class="tab">
       <div class="form">
         <h2>Robot connection</h2>
-        <label class="row"><span>IP address</span><input type="text" id="ip" value="192.168.1.6" inputmode="decimal" /></label>
+        <label class="row"><span>IP address</span><input type="text" id="ip" value="192.168.6.3" inputmode="decimal" /></label>
         <label class="row"><span>Simulation mode (no robot)</span><input type="checkbox" id="simulate" checked /></label>
         <div class="row">
           <span>Status</span>
@@ -103,17 +103,21 @@
         </details>
 
         <h2>Calibration (paper → robot, mm &amp; °)</h2>
-        <label class="row"><span>Origin X</span><input type="number" id="origin_x_mm" value="300" step="1" /></label>
-        <label class="row"><span>Origin Y</span><input type="number" id="origin_y_mm" value="0" step="1" /></label>
-        <label class="row"><span>Paper angle θ</span><input type="number" id="theta_deg" value="0" step="1" /></label>
+        <label class="row"><span>Origin X</span><input type="number" id="origin_x_mm" value="-163.0" step="0.1" /></label>
+        <label class="row"><span>Origin Y</span><input type="number" id="origin_y_mm" value="-380.95" step="0.1" /></label>
+        <label class="row"><span>Paper angle θ</span><input type="number" id="theta_deg" value="-90.56" step="0.1" /></label>
         <label class="row"><span>Flip X</span><input type="checkbox" id="flip_x" /></label>
         <label class="row"><span>Flip Y</span><input type="checkbox" id="flip_y" /></label>
-        <label class="row"><span>Pen-down Z</span><input type="number" id="pen_down_z_mm" value="0" step="0.5" /></label>
-        <label class="row"><span>Pen-up Z</span><input type="number" id="pen_up_z_mm" value="10" step="0.5" /></label>
-        <label class="row"><span>Safe Z</span><input type="number" id="safe_z_mm" value="50" step="1" /></label>
-        <label class="row"><span>Tool Rx</span><input type="number" id="rx_deg" value="180" step="1" /></label>
-        <label class="row"><span>Tool Ry</span><input type="number" id="ry_deg" value="0" step="1" /></label>
-        <label class="row"><span>Tool Rz</span><input type="number" id="rz_deg" value="0" step="1" /></label>
+        <label class="row"><span>Pen-down Z</span><input type="number" id="pen_down_z_mm" value="-3.05" step="0.25" /></label>
+        <label class="row"><span>Pen-up Z</span><input type="number" id="pen_up_z_mm" value="6.45" step="0.5" /></label>
+        <label class="row"><span>Safe Z</span><input type="number" id="safe_z_mm" value="28.45" step="1" /></label>
+        <label class="row"><span>Tool Rx</span><input type="number" id="rx_deg" value="178.91" step="0.1" /></label>
+        <label class="row"><span>Tool Ry</span><input type="number" id="ry_deg" value="-0.41" step="0.1" /></label>
+        <label class="row"><span>Tool Rz</span><input type="number" id="rz_deg" value="-4.79" step="0.1" /></label>
+        <label class="row"><span>Pen offset X (TCP)</span><input type="number" id="tcp_x_mm" value="-46.45" step="0.1" /></label>
+        <label class="row"><span>Pen offset Y (TCP)</span><input type="number" id="tcp_y_mm" value="-0.93" step="0.1" /></label>
+        <label class="row"><span>Pen offset Z (TCP)</span><input type="number" id="tcp_z_mm" value="113.36" step="0.1" /></label>
+        <label class="row"><span>Pen tool index (0 = flange)</span><input type="number" id="tool_index" value="0" step="1" /></label>
       </div>
     </section>
 

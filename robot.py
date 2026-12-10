@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import socket
 import threading
+import time
 from typing import List, Optional, Tuple
 
 
@@ -77,7 +78,11 @@ class DobotClient:
             self.connected = True
             return -1
         self._dash = _Channel(ip, dashboard_port, timeout)
-        self._move = _Channel(ip, move_port, timeout)
+        # V4 controllers (Nova 5, DobotStudio Pro 4.x, system 2.0) serve BOTH
+        # dashboard settings and motion commands (MovL, Sync) on port 29999 and
+        # do NOT open the old V3 motion port 30003 (feedback moved to 30004+).
+        # So route motion over the same 29999 channel.
+        self._move = self._dash
         self.connected = True
         return self.robot_mode()
 
@@ -138,11 +143,30 @@ class DobotClient:
 
     # ---- motion (30003) --------------------------------------------------
     def movl(self, x: float, y: float, z: float,
-             rx: float, ry: float, rz: float):
-        self._motion(f"MovL({x:.3f},{y:.3f},{z:.3f},{rx:.3f},{ry:.3f},{rz:.3f})")
+             rx: float, ry: float, rz: float, user: int = 0, tool: int = 0):
+        # V4 protocol: MovL(pose={X,Y,Z,Rx,Ry,Rz},user=..,tool=..)
+        cmd = ("MovL(pose={%.3f,%.3f,%.3f,%.3f,%.3f,%.3f},user=%d,tool=%d)"
+               % (x, y, z, rx, ry, rz, user, tool))
+        self._motion(cmd)
 
-    def sync(self):
-        self._motion("Sync()")
+    def sync(self, timeout: float = 180.0):
+        """Block until the arm is idle again.
+
+        This V4 firmware rejects Sync() (-10000), so we poll RobotMode():
+        5 = idle (done), 7 = running, 9 = error.
+        """
+        if self.simulate:
+            return
+        time.sleep(0.25)  # give the queued motion a moment to start
+        start = time.time()
+        while time.time() - start < timeout:
+            m = self.robot_mode()
+            if m == 5:
+                return
+            if m == 9:
+                raise RobotError("Robot entered an error state during motion")
+            time.sleep(0.1)
+        raise RobotError("Timed out waiting for motion to complete")
 
 
 def describe_mode(code: int) -> str:

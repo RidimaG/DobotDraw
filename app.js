@@ -196,7 +196,8 @@ const DIM_IDS = ["width_mm", "height_mm", "offset_left_mm", "offset_bottom_mm",
   "paper_width_mm", "paper_height_mm", "rotation_deg", "speed_percent"];
 const DIM_BOOLS = ["maintain_aspect", "fit_to_paper", "mirror_x", "mirror_y"];
 const CALIB_IDS = ["origin_x_mm", "origin_y_mm", "theta_deg", "pen_down_z_mm",
-  "pen_up_z_mm", "safe_z_mm", "rx_deg", "ry_deg", "rz_deg"];
+  "pen_up_z_mm", "safe_z_mm", "rx_deg", "ry_deg", "rz_deg",
+  "tcp_x_mm", "tcp_y_mm", "tcp_z_mm", "tool_index"];
 const CALIB_BOOLS = ["flip_x", "flip_y"];
 
 function readDims() {
